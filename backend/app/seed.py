@@ -6,9 +6,9 @@ Safe to run more than once: it only adds what is missing.
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .models import Prompt, Skill
+from .models import Prompt, Skill, User
 
-SKILLS = ["Anatomy", "Perspective", "Colour", "Composition", "Gesture", "Environment", "Character design"]
+SKILLS = ["Anatomy", "Perspective", "Colour", "Composition", "Gesture", "Environment", "Character design", "Still life", "Nature"]
 
 # (prompt text, difficulty 1-3, skills it practises)
 PROMPTS = [
@@ -20,10 +20,17 @@ PROMPTS = [
     ("A creature from Irish mythology", 2, ["Character design"]),
     ("Your favourite game character in a new outfit", 1, ["Character design", "Anatomy"]),
     ("A cosy room lit by a single lamp", 3, ["Colour", "Environment", "Composition"]),
+    ("A flower from three different angles", 1, ["Nature", "Perspective"]),
+    ("A tree in four seasons", 2, ["Nature", "Colour"]),
+    ("A bird mid-flight", 2, ["Nature", "Gesture"]),
 ]
 
 
 def seed(db: Session) -> None:
+    # Temporary demo user, used until real login is added on Day 10.
+    if db.scalar(select(User)) is None:
+        db.add(User(username="demo", email="demo@example.com", password_hash="not-a-real-password"))
+
     existing_skills = {s.name: s for s in db.scalars(select(Skill))}
     for name in SKILLS:
         if name not in existing_skills:

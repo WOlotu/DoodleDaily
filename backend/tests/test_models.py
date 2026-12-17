@@ -28,7 +28,7 @@ def test_health(client):
 def test_seed_data_loads(client):
     assert "Anatomy" in client.get("/api/skills").json()
     prompts = client.get("/api/prompts").json()
-    assert len(prompts) == 8
+    assert len(prompts) == 11
     assert all(p["skills"] for p in prompts)
 
 

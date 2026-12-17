@@ -25,6 +25,15 @@ def db():
     session.close()
 
 
+@pytest.fixture(autouse=True)
+def upload_dir(tmp_path, monkeypatch):
+    """Save test uploads in a temporary folder that pytest deletes afterwards."""
+    from app import config
+    folder = tmp_path / "uploads"
+    monkeypatch.setattr(config, "UPLOAD_DIR", folder)
+    return folder
+
+
 @pytest.fixture
 def client(db):
     app.dependency_overrides[get_db] = lambda: db
